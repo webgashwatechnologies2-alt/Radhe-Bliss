@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+:root {
+  --color-peacock: #F70207;
+  --color-peacock-hover: #093b45;
+  --color-peacock-tint: #eaf2f4;
+
+  /* Decorative accent ONLY (borders, icons on light, subtle bands). Never put white text on #C87A19. */
+  --color-saffron-decorative: #c87a19;
+  /* Accessible accent for buttons with white text and small accent text (WCAG AA >= 4.5:1 on white/off-white) */
+  --color-saffron: #9a5d10;
+  --color-saffron-hover: #7d4a0c;
+  --color-saffron-tint: #fbf3e4;
+
+  --color-canvas: #faf7f2;
+  --color-surface: #ffffff;
+  --color-border: #e8e0d4;
+  --color-ink: #1e2428;
+  --color-muted: #5a646b;
+}
+
+@theme inline {
+  --color-peacock: var(--color-peacock);
+  --color-peacock-hover: var(--color-peacock-hover);
+  --color-peacock-tint: var(--color-peacock-tint);
+
+  --color-saffron-decorative: var(--color-saffron-decorative);
+  --color-saffron: var(--color-saffron);
+  --color-saffron-hover: var(--color-saffron-hover);
+  --color-saffron-tint: var(--color-saffron-tint);
+
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+
+  --font-serif: "Inter Rupee", var(--font-inter), inter, "inter Fallback", system-ui, -apple-system, sans-serif, Georgia, serif;
+  --font-sans: "Inter Rupee", var(--font-inter), inter, "inter Fallback", system-ui, -apple-system, sans-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: "Inter Rupee", var(--font-inter), inter, "inter Fallback", system-ui, -apple-system, sans-serif, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes hero-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hero-marquee {
+  animation: hero-marquee 30s linear infinite;
+}
+
+.animate-hero-marquee:hover {
+  animation-play-state: paused;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-peacock);
+  outline-offset: 2px;
+}
+
+@keyframes newBadgeBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-new-blink {
+  animation: newBadgeBlink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-new-blink {
+    animation: none;
+    opacity: 1;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
