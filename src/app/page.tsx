@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { HeroBanner } from '@/components/home/HeroBanner';
+import { SpecialOffers } from '@/components/home/SpecialOffers';
+import { EnquiryPopup } from '@/components/home/EnquiryPopup';
 import { RecommendedPackages } from '@/components/home/RecommendedPackages';
 import { TrendingInternationalDestinations } from '@/components/home/TrendingInternationalDestinations';
 import { SpecialityToursCarousel } from '@/components/home/SpecialityToursCarousel';
@@ -20,8 +22,10 @@ export default function HomePage() {
   return (
     <>
       <HeroBanner destinations={destinations} />
+      <EnquiryPopup />
       <RecommendedPackages />
       <TrendingInternationalDestinations />
+      <SpecialOffers />
       <SpecialityToursCarousel />
       <ForexServices />
       <OfferCountdownBanner />

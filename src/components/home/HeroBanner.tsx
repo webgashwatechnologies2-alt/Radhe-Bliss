@@ -194,23 +194,46 @@ export function HeroBanner({ destinations }: HeroBannerProps) {
   return (
     <section
       aria-label="Hero search"
-      className="relative -mt-[80px] flex h-[72vh] min-h-[460px] max-h-[680px] flex-col justify-between overflow-hidden bg-[#082E36] pt-[80px] pb-0 text-white sm:h-[76vh] sm:min-h-[540px] lg:min-h-[600px]"
+      className="relative flex w-full flex-col overflow-hidden bg-[#082E36] text-white xl:-mt-[80px] xl:h-[76vh] xl:min-h-[600px] xl:max-h-[680px] xl:justify-between xl:pt-[80px]"
     >
-      {HERO_SLIDES.map((item, index) => (
+      {/* Hero Image Area */}
+      <div className="relative aspect-[2.35/1] w-full overflow-hidden xl:static xl:aspect-auto">
+        {HERO_SLIDES.map((item, index) => (
+          <div
+            key={item.label}
+            aria-hidden="true"
+            className={`absolute inset-0 bg-cover bg-center bg-no-repeat brightness-[1.08] contrast-[1.03] saturate-[1.05] transition-opacity duration-1000 ${activeSlide === index ? 'z-0 opacity-100' : 'z-0 opacity-0'
+              }`}
+            style={{
+              backgroundImage: `url('${item.image}')`,
+            }}
+          />
+        ))}
         <div
-          key={item.label}
           aria-hidden="true"
-          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${activeSlide === index ? 'z-0 opacity-100' : 'z-0 opacity-0'
-            }`}
-          style={{
-            backgroundImage: `url('${item.image}')`,
-          }}
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#061A22]/25 via-transparent to-[#061A22]/10"
         />
-      ))}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#061A22]/45 via-transparent to-[#061A22]/20"
-      />
+        {/* Mobile slide indicators inside bottom of image */}
+        <div
+          className="absolute bottom-2 left-0 right-0 z-20 flex items-center justify-center gap-1.5 sm:hidden"
+          aria-label="Hero slide indicators"
+        >
+          {HERO_SLIDES.map((item, index) => (
+            <button
+              key={`mob-${item.label}`}
+              type="button"
+              onClick={() => setActiveSlide(index)}
+              aria-label={`Show ${item.label} slide`}
+              aria-current={index === activeSlide ? 'true' : undefined}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === activeSlide
+                  ? 'w-5 bg-white shadow-sm'
+                  : 'w-1.5 bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
       {/* <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-15 pb-15 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-5xl">
@@ -435,7 +458,7 @@ export function HeroBanner({ destinations }: HeroBannerProps) {
       </div> */}
 
       <div
-        className="relative z-20 mb-4 mt-auto flex items-center justify-center gap-2"
+        className="relative z-20 mb-4 mt-auto hidden items-center justify-center gap-2 xl:flex"
         aria-label="Hero slide indicators"
       >
         {HERO_SLIDES.map((item, index) => (

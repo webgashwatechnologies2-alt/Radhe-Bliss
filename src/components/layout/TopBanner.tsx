@@ -38,23 +38,23 @@ export function TopBanner() {
     >
       <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-1.5 pr-10 text-xs sm:px-6 sm:pr-12 lg:px-8 lg:pr-12">
         {/* Left side: Call Us + India Flag + Both Numbers */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-white/60 bg-white/10">
+            <span className="hidden h-5 w-5 items-center justify-center rounded-full border border-white/60 bg-white/10 sm:inline-flex">
               <PhoneCall className="h-3 w-3 shrink-0 text-white" aria-hidden="true" />
             </span>
             <span className="hidden sm:inline">Call Us:</span>
           </span>
           <a
             href={siteConfig.phoneHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#0F172A] shadow-xs transition-colors hover:bg-[#FFF5F5] hover:text-[#D9232A] sm:text-xs"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10.5px] font-bold tabular-nums text-[#0F172A] shadow-xs transition-colors hover:bg-[#FFF5F5] hover:text-[#D9232A] sm:gap-1.5 sm:px-2.5 sm:text-xs"
           >
             <IndiaFlagIcon />
             <span>{siteConfig.phoneDisplay}</span>
           </a>
           <a
             href={siteConfig.secondaryPhoneHref}
-            className="hidden items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#0F172A] shadow-xs transition-colors hover:bg-[#FFF5F5] hover:text-[#D9232A] sm:inline-flex sm:text-xs"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10.5px] font-bold tabular-nums text-[#0F172A] shadow-xs transition-colors hover:bg-[#FFF5F5] hover:text-[#D9232A] sm:gap-1.5 sm:px-2.5 sm:text-xs"
           >
             <IndiaFlagIcon />
             <span>{siteConfig.secondaryPhoneDisplay}</span>

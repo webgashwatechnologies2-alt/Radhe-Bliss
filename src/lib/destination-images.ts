@@ -1,11 +1,11 @@
-import himachalImg from '@/images/destinations/himachal.webp';
-import spitiImg from '@/images/destinations/spiti.webp';
-import lehLadakhImg from '@/images/destinations/leh-ladakh.webp';
+import himachalImg from '@/images/destinations/himachalbaner.webp';
+import spitiImg from '@/images/destinations/sptwinterexp.webp';
+import lehLadakhImg from '@/images/destinations/Leh-Ladakh.jpg';
 import kashmirImg from '@/images/destinations/kashmir.webp';
 import uttarakhandImg from '@/images/destinations/uttarakhand.webp';
 import rajasthanImg from '@/images/destinations/rajasthan.webp';
 import keralaImg from '@/images/destinations/kerala.webp';
-import goaImg from '@/images/destinations/goa.webp';
+import goaImg from '@/images/destinations/North-Goa-beaches.webp';
 import heroFallback from '@/images/hero/hero1.webp';
 
 const DESTINATION_IMAGE_MAP: Record<string, string> = {

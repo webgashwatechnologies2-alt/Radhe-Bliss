@@ -115,7 +115,7 @@ export function Footer({ destinations }: FooterProps) {
               href="/packages?type=international"
               className="transition-colors hover:text-[#D9232A]"
             >
-              International Holidays
+              National Holidays
             </Link>
             <Link
               href={destinations[0] ? `/destinations/${destinations[0].slug}` : '/packages'}
@@ -160,8 +160,26 @@ export function Footer({ destinations }: FooterProps) {
       </div>
 
       {/* Bottom Dark Copyright Strip */}
-      <div className="bg-[#2B2B2B] px-4 py-3.5 text-center text-xs text-white/90">
-        Copyright © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+      <div className="bg-[#2B2B2B] px-4 py-3.5 text-xs text-white/90 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1480px] flex-col items-center justify-between gap-2 sm:flex-row">
+          <p>
+            Copyright © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            <Link href="/privacy-policy" className="transition-colors hover:text-white hover:underline">
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms-and-conditions"
+              className="transition-colors hover:text-white hover:underline"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/disclaimer" className="transition-colors hover:text-white hover:underline">
+              Disclaimer
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

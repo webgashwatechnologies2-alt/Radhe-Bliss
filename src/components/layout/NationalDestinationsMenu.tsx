@@ -3,11 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Heart,
+  MapPin,
   Sparkles,
   TrendingUp,
+  Users,
 } from 'lucide-react';
 import type { Destination } from '@/types/travel';
 import { getDestinationImage } from '@/lib/destination-images';
@@ -29,25 +33,25 @@ const POPULAR_LINKS = [
 ];
 
 const HONEYMOON_LINKS = [
-  { label: 'Munnar & Vagamon Rolling Tea Hills Scenic Retreat Packages', href: '/destinations/kerala/munnar-vagamon-tea-hills-retreat' },
-  { label: 'Kashmir Bliss Getaway Packages', href: '/destinations/kashmir/kashmir-bliss-getaway' },
-  { label: 'Manali Honeymoon Packages', href: '/destinations/himachal/spiti-valley-tour-package-from-manali' },
-  { label: 'Udaipur Honeymoon Packages', href: '/destinations/rajasthan/udaipur-mount-abu-romantic-rajasthan' },
-  { label: 'Goa Ultimate Family Beach Holiday & Dolphin Cruise Packages', href: '/destinations/goa/goa-ultimate-family-coastal-holiday' },
-  { label: 'Munnar Honeymoon Packages', href: '/destinations/kerala/kerala-backwaters-tea-plantations' },
-  { label: 'Nainital Honeymoon Packages', href: '/destinations/uttarakhand/uttarakhand-char-dham-spiritual-journey-tour-package' },
-  { label: 'Srinagar Honeymoon Packages', href: '/destinations/kashmir/vaishnodevi-darshan-kashmir-classic-tour' },
+  { label: 'Shimla Kullu Manali Honeymoon Package', href: '/destinations/himachal/shimla-kullu-manali-honeymoon-package' },
+  { label: 'Manali Shimla Honeymoon Package', href: '/destinations/himachal/manali-shimla-honeymoon-tour-package' },
+  { label: 'Spiti Honeymoon Special', href: '/destinations/spiti/spiti-honeymoon-special' },
+  { label: 'Ladakh Family & Couple Escape', href: '/destinations/leh-ladakh/ladakh-family-couple-escape' },
+  { label: 'Udaipur Mount Abu Romantic Rajasthan', href: '/destinations/rajasthan/udaipur-mount-abu-romantic-rajasthan' },
+  { label: 'Royal Rajasthan Luxury Honeymoon', href: '/destinations/rajasthan/royal-rajasthan' },
+  { label: 'Kerala Honeymoon Sojourn', href: '/destinations/kerala/kerala-honeymoon-hills-backwaters-beaches' },
+  { label: 'Goa Romantic Coastal Haven', href: '/destinations/goa/goa-romantic-honeymoon-beach-haven' },
 ];
 
 const FAMILY_LINKS = [
-  { label: 'Kerala Family Packages', href: '/destinations/kerala/alleppey-kollam-backwaters-houseboat-cruise' },
-  { label: 'Kashmir Family Packages', href: '/destinations/kashmir/majestic-kashmir-escape' },
-  { label: 'Rajasthan Family Packages', href: '/destinations/royal-rajasthan-luxury-honeymoon' },
-  { label: 'Himachal Family Packages', href: '/destinations/himachal/shimla-manali-dalhousie-package' },
-  { label: 'Shimla Manali Family Packages', href: '/destinations/himachal/shimla-kullu-manali-honeymoon-package' },
-  { label: 'Uttarakhand Family Packages', href: '/destinations/uttarakhand/haridwar-rishikesh-spiritual-retreat' },
-  { label: 'Goa Family Packages', href: '/destinations/goa/goa-ultimate-family-coastal-holiday' },
-  { label: 'Leh Ladakh Family Packages', href: '/destinations/leh-ladakh/best-ladakh-tour-package' },
+  { label: 'Shimla Kullu Manali Honeymoon Package', href: '/destinations/himachal/shimla-kullu-manali-honeymoon-package' },
+  { label: 'Spiti Family Tour', href: '/destinations/spiti/spiti-family-tour' },
+  { label: 'Ladakh Family & Couple Escape', href: '/destinations/leh-ladakh/ladakh-family-couple-escape' },
+  { label: 'Gulmarg Family Tour Package', href: '/destinations/kashmir/gulmarg-family-tour' },
+  { label: 'Grand Royal Rajasthan Heritage Circuit', href: '/destinations/rajasthan/royal-rajasthan-grand-circuit' },
+  { label: 'Udaipur Mount Abu Romantic Rajasthan', href: '/destinations/rajasthan/udaipur-mount-abu-romantic-rajasthan' },
+  { label: 'Kerala Honeymoon Sojourn', href: '/destinations/kerala/kerala-honeymoon-hills-backwaters-beaches' },
+  { label: 'Goa Ultimate Family Beach Holiday', href: '/destinations/goa/goa-ultimate-family-coastal-holiday' },
 ];
 
 const TRENDING_LINKS = [
@@ -152,99 +156,122 @@ export function NationalDestinationsMenu({
         <div
           role="region"
           aria-label="National destinations mega menu"
-          className="fixed left-1/2 top-[74px] z-50 w-[min(1120px,95vw)] -translate-x-1/2 rounded-2xl border border-border bg-surface p-6 text-ink shadow-2xl"
+          className="fixed left-1/2 top-[74px] z-50 w-[min(1180px,95vw)] -translate-x-1/2 overflow-hidden rounded-3xl border border-border/70 bg-surface text-ink shadow-[0_32px_80px_-20px_rgba(7,28,36,0.28)]"
         >
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* Column 1: Popular Destinations */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink">
-                Popular Destinations
-              </h3>
-              <ul className="mt-3 space-y-2">
+          <div className="h-[3px] w-full bg-gradient-to-r from-peacock via-[#1B6B7A] to-saffron" />
+
+          <div className="grid lg:grid-cols-12">
+            {/* Column 1: Popular Destinations Rail with Mini Thumbnails */}
+            <div className="bg-gradient-to-b from-[#F4F8F9] to-white p-5 lg:col-span-3 lg:border-r lg:border-border/60">
+              <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-peacock text-white shadow-sm">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
+                    Popular Destinations
+                  </h3>
+                </div>
+              </div>
+              <ul className="mt-3 space-y-1">
                 {destinations.map((dest) => (
                   <li key={dest.slug}>
                     <Link
                       href={`/destinations/${dest.slug}`}
                       onClick={() => setOpen(false)}
-                      className="block text-xs font-medium text-muted transition-colors hover:text-peacock"
+                      className="group flex items-center gap-2.5 rounded-xl px-2 py-1.5 -mx-2 transition-all duration-150 hover:bg-white hover:shadow-[0_4px_14px_-4px_rgba(7,28,36,0.12)]"
                     >
-                      {dest.name} Tour Packages
+                      <span
+                        aria-hidden="true"
+                        className="h-7 w-7 shrink-0 rounded-lg bg-cover bg-center ring-1 ring-black/5 transition-transform duration-200 group-hover:scale-105"
+                        style={{
+                          backgroundImage: `url('${getDestinationImage(dest.slug)}')`,
+                        }}
+                      />
+                      <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink/85 transition-colors group-hover:text-peacock">
+                        {dest.name}
+                      </span>
+                      <ChevronRight
+                        className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-peacock opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Column 2: Honeymoon Tour Packages */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink">
-                Honeymoon Tour Packages
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {HONEYMOON_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block text-xs font-medium text-muted transition-colors hover:text-peacock"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 3: Family Tour Packages */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink">
-                Family Tour Packages
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {FAMILY_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block text-xs font-medium text-muted transition-colors hover:text-peacock"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 4: Trending This Month + Top Picks */}
-            <div className="space-y-4 lg:col-span-3">
-              <div className="rounded-xl bg-[#FFF6EE] p-4">
-                <p className="flex items-center gap-1.5 text-xs font-bold text-saffron">
-                  <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Trending This Month</span>
-                </p>
-                <ul className="mt-2.5 space-y-2">
-                  {TRENDING_LINKS.map((item) => (
-                    <li key={item.label}>
+            {/* Column 2 & 3: Curated Honeymoon & Family Packages */}
+            <div className="grid gap-6 p-6 sm:grid-cols-2 lg:col-span-6">
+              {/* Honeymoon */}
+              <div>
+                <div className="flex items-center gap-2 border-b border-border/60 pb-2.5">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-rose-50 text-rose-600 ring-1 ring-rose-100">
+                    <Heart className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
+                    Honeymoon Tour Packages
+                  </h3>
+                </div>
+                <ul className="mt-3 space-y-0.5">
+                  {HONEYMOON_LINKS.map((item) => (
+                    <li key={item.href}>
                       <Link
                         href={item.href}
                         onClick={() => setOpen(false)}
-                        className="block text-xs font-medium text-ink/85 transition-colors hover:text-saffron"
+                        className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 -mx-2.5 text-[12.5px] font-medium leading-snug text-ink/75 transition-all duration-150 hover:bg-rose-50/70 hover:text-rose-700"
                       >
-                        {item.label}
+                        <span>{item.label}</span>
+                        <ChevronRight
+                          className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-rose-500 opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Top Picks Mini Carousel */}
+              {/* Family */}
+              <div>
+                <div className="flex items-center gap-2 border-b border-border/60 pb-2.5">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-saffron-tint text-saffron ring-1 ring-saffron/20">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
+                    Family Tour Packages
+                  </h3>
+                </div>
+                <ul className="mt-3 space-y-0.5">
+                  {FAMILY_LINKS.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 -mx-2.5 text-[12.5px] font-medium leading-snug text-ink/75 transition-all duration-150 hover:bg-saffron-tint/70 hover:text-saffron"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight
+                          className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-saffron opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Column 4: Editorial Top Pick Card + Trending */}
+            <div className="flex flex-col justify-between gap-4 bg-[#FAF9F7] p-5 lg:col-span-3 lg:border-l lg:border-border/60">
+              {/* Top Picks Featured Card */}
               <div>
                 <div className="flex items-center justify-between">
-                  <p className="flex items-center gap-1.5 text-xs font-bold text-saffron">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-peacock">
+                    <Sparkles className="h-3.5 w-3.5 text-saffron" aria-hidden="true" />
                     <span>Top Picks</span>
                   </p>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() =>
@@ -253,7 +280,7 @@ export function NationalDestinationsMenu({
                         )
                       }
                       aria-label="Previous top pick"
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-saffron/40 text-saffron hover:bg-saffron-tint"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white text-ink/70 transition-colors hover:border-peacock hover:text-peacock"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -263,7 +290,7 @@ export function NationalDestinationsMenu({
                         setTopPickIndex((prev) => (prev + 1) % TOP_PICKS.length)
                       }
                       aria-label="Next top pick"
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-saffron/40 text-saffron hover:bg-saffron-tint"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white text-ink/70 transition-colors hover:border-peacock hover:text-peacock"
                     >
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -273,7 +300,7 @@ export function NationalDestinationsMenu({
                 <Link
                   href={currentPick.href}
                   onClick={() => setOpen(false)}
-                  className="group relative mt-2 block aspect-[16/9] overflow-hidden rounded-xl bg-peacock shadow-sm"
+                  className="group relative mt-2.5 block aspect-[16/10] overflow-hidden rounded-2xl bg-peacock shadow-lg ring-1 ring-black/5"
                 >
                   <div
                     aria-hidden="true"
@@ -284,25 +311,83 @@ export function NationalDestinationsMenu({
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#071C24]/90 via-[#071C24]/30 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#071C24]/92 via-[#071C24]/25 to-transparent"
                   />
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2 text-white">
+                  <div className="absolute right-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold tabular-nums text-[#1E2428] backdrop-blur-sm">
+                    From {currentPick.price}
+                  </div>
+                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
                     <div>
-                      <p className="text-[11px] font-medium text-white/85">Explore</p>
-                      <p className="text-base font-extrabold leading-tight">
+                      <p className="text-[10px] font-medium uppercase tracking-wider text-white/75">
+                        Featured Escape
+                      </p>
+                      <p className="text-lg font-extrabold leading-tight">
                         {currentPick.name}
                       </p>
                     </div>
-                    <div className="text-right">
-                      <p className="text-[10px] text-white/80">Starts @</p>
-                      <span className="inline-block rounded bg-[#F5C542] px-2 py-0.5 text-xs font-extrabold tabular-nums text-[#1E2428]">
-                        {currentPick.price}
-                      </span>
-                    </div>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-colors group-hover:bg-saffron">
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </div>
                 </Link>
+
+                <div className="mt-2 flex items-center justify-center gap-1.5">
+                  {TOP_PICKS.map((pick, idx) => (
+                    <button
+                      key={pick.slug}
+                      type="button"
+                      onClick={() => setTopPickIndex(idx)}
+                      aria-label={`View ${pick.name}`}
+                      className={`h-1.5 rounded-full transition-all duration-200 ${
+                        idx === topPickIndex
+                          ? 'w-5 bg-peacock'
+                          : 'w-1.5 bg-border hover:bg-peacock/40'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Trending This Month */}
+              <div className="rounded-2xl border border-saffron/15 bg-gradient-to-br from-[#FFF9F2] to-[#FFF1E3] p-3.5">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-saffron">
+                  <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Trending This Month</span>
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {TRENDING_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="group flex items-start gap-2 py-0.5 text-[12px] font-medium leading-snug text-ink/80 transition-colors hover:text-saffron"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron/50 transition-colors group-hover:bg-saffron"
+                        />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-white px-6 py-3">
+            <p className="flex items-center gap-2 text-xs font-medium text-muted">
+              <Sparkles className="h-3.5 w-3.5 text-saffron" aria-hidden="true" />
+              <span>Handcrafted India holidays with private cabs, curated stays &amp; 24×7 support.</span>
+            </p>
+            <Link
+              href="/packages"
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-peacock px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-peacock/90"
+            >
+              <span>Explore All Packages</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       ) : null}

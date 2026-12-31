@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
-import serviceCustomHolidaysImg from '@/images/destinations/passport-and-plane.webp';
+import serviceCustomHolidaysImg from '@/images/destinations/passport-and-plane.jpg';
 import serviceSpiritualYatrasImg from '@/images/destinations/Spiritual-&-haridwar-rishikesh-spiritual-retreats.webp';
 import serviceVerifiedHotelsImg from '@/images/destinations/verified-hotels.jpeg';
 import servicePrivateTransfersImg from '@/images/destinations/cabimage.jpg';
@@ -87,7 +87,6 @@ export function ForexServices() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,122,25,0.08),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(13,79,92,0.06),transparent_50%)]"
       />
-
       <div className="relative z-10 mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <h2
           id="travel-services-heading"
@@ -95,8 +94,6 @@ export function ForexServices() {
         >
           Travel Services &amp; Experiences
         </h2>
-
-        {/* 5 Travel Service Cards */}
         <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           {TRAVEL_SERVICE_CARDS.map((card) => (
             <Link
@@ -115,7 +112,6 @@ export function ForexServices() {
                 aria-hidden="true"
                 className={`absolute inset-0 bg-gradient-to-b ${card.gradientClass}`}
               />
-
               <div className="relative z-10">
                 <h3 className="text-[15px] font-bold leading-snug text-white">
                   {card.title}
@@ -124,15 +120,12 @@ export function ForexServices() {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
-
               <p className="relative z-10 text-xs font-medium text-white/85">
                 {card.subtitle}
               </p>
             </Link>
           ))}
         </div>
-
-        {/* Bottom Popular Routes Ticker Bar */}
         <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-surface p-2.5 shadow-md sm:flex-row sm:items-center sm:gap-3 sm:rounded-full sm:p-2">
           <div className="shrink-0 sm:w-56">
             <label htmlFor="travel-service-select" className="sr-only">
@@ -151,7 +144,6 @@ export function ForexServices() {
               ))}
             </select>
           </div>
-
           <div
             aria-label="Popular package starting fares"
             className="relative flex-1 overflow-hidden rounded-xl bg-[#FFF69C] py-2.5 text-[#1E2428] sm:rounded-lg"
@@ -178,7 +170,6 @@ export function ForexServices() {
               ))}
             </div>
           </div>
-
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/packages"

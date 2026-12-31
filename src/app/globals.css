@@ -41,6 +41,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -49,6 +50,7 @@ body {
   font-family: "Inter Rupee", var(--font-inter), inter, "inter Fallback", system-ui, -apple-system, sans-serif, Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 @keyframes hero-marquee {

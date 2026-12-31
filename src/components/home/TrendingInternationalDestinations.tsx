@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Calendar } from 'lucide-react';
 
-import posterHimachalImg from '@/images/destinations/Shimla-During-Monsoon.webp';
-import posterKashmirImg from '@/images/destinations/Festivals-of-Jammu-and-Kashmir.webp';
-import posterCharDhamImg from '@/images/destinations/ukneww.webp';
+import posterHimachalImg from '@/images/destinations/Himalayan-yak-editednew.png';
+import posterKashmirImg from '@/images/destinations/Kashmir-&-Ladakh.png';
+import posterCharDhamImg from '@/images/destinations/uttarakhndimage.png';
 
 import tourKashmirClassicImg from '@/images/destinations/family.webp';
 import tourLehNubraImg from '@/images/destinations/nbraa.webp';
@@ -20,27 +20,27 @@ import tourGoaImg from '@/images/destinations/waterspupportt.webp';
 const FEATURED_POSTERS = [
   {
     id: 'himachal-spring',
-    eyebrow: 'HIMACHAL',
-    title: 'Shimla & Manali',
-    subtitle: 'Cedar Valleys & Solang Snow',
+    eyebrow: '',
+    title: '',
+    subtitle: '',
     dateLabel: '19 APR 2026',
     image: posterHimachalImg.src,
     href: '/destinations/himachal/shimla-kullu-manali-honeymoon-package',
   },
   {
     id: 'kashmir-tulip',
-    eyebrow: 'KASHMIR',
-    title: 'Gulmarg & Dal Lake',
-    subtitle: 'Shikara Mornings & Meadows',
+    eyebrow: '',
+    title: '',
+    subtitle: '',
     dateLabel: '05 MAY 2026',
     image: posterKashmirImg.src,
     href: '/destinations/kashmir/majestic-kashmir-escape',
   },
   {
     id: 'char-dham',
-    eyebrow: 'UTTARAKHAND',
-    title: 'Haridwar Rishikesh Spiritual Retreat',
-    subtitle: 'Sacred Himalayan Circuit',
+    eyebrow: '',
+    title: '',
+    subtitle: '',
     dateLabel: '18 MAY 2026',
     image: posterCharDhamImg.src,
     href: '/destinations/uttarakhand/haridwar-rishikesh-spiritual-retreat',
@@ -154,7 +154,7 @@ export function TrendingInternationalDestinations() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#071C24]/40 via-[#071C24]/10 to-[#071C24]/65"
+              className="absolute inset-0 bg-gradient-to-b from-[#071C24]/0 via-[#071C24]/0 to-[#071C24]/0"
             />
 
             <div className="relative z-10 pt-2">

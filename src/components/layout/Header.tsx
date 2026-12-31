@@ -23,7 +23,17 @@ export function Header({ destinations }: HeaderProps) {
 
   const isHome = pathname === '/';
   const isHotelsPage = pathname?.startsWith('/hotels');
-  const isTransparent = isHome && !scrolled && !mobileOpen;
+  const [isXl, setIsXl] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const update = () => setIsXl(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const isTransparent = isHome && isXl && !scrolled && !mobileOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,17 +57,17 @@ export function Header({ destinations }: HeaderProps) {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         isTransparent
-          ? 'border-b border-white/20 bg-gradient-to-b from-[#061A22]/55 via-[#061A22]/32 to-transparent text-white backdrop-blur-[6px]'
+          ? 'border-b border-border bg-surface text-ink shadow-sm xl:border-white/20 xl:bg-transparent xl:bg-gradient-to-b xl:from-[#061A22]/55 xl:via-[#061A22]/32 xl:to-transparent xl:text-white xl:shadow-none xl:backdrop-blur-[6px]'
           : 'border-b border-border bg-surface/98 text-ink shadow-sm backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-[80px] max-w-[1480px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-5 lg:px-8">
+      <div className="mx-auto flex h-[54px] max-w-[1480px] items-center justify-between gap-3 px-4 sm:h-[80px] sm:px-6 lg:gap-5 lg:px-8">
         <BrandLogo inverted={isTransparent} />
 
         {/* Centered quick search pill (desktop) */}
         <form
           onSubmit={handleQuickSearch}
-          className="hidden max-w-xs flex-1 items-center md:flex lg:max-w-[300px] xl:max-w-sm"
+          className="hidden max-w-xs flex-1 items-center xl:flex xl:max-w-sm"
           role="search"
           aria-label="Quick package search"
         >
@@ -144,7 +154,7 @@ export function Header({ destinations }: HeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex xl:gap-2.5">
-          <div className="mr-1 flex items-center gap-1">
+          <div className="mr-1 hidden items-center gap-1 xl:flex">
             <a
               href="https://www.facebook.com/"
               target="_blank"
@@ -186,7 +196,7 @@ export function Header({ destinations }: HeaderProps) {
                   : 'border-peacock text-peacock hover:bg-peacock-tint'
             }`}
           >
-            Explore Tours
+            Pay Now
           </Link>
           <Link
             href="/contact#enquiry"
@@ -209,7 +219,7 @@ export function Header({ destinations }: HeaderProps) {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors lg:hidden ${
             isTransparent
-              ? 'border-white/35 bg-white/10 text-white hover:bg-white/20'
+              ? 'border-border text-ink hover:bg-peacock-tint xl:border-white/35 xl:bg-white/10 xl:text-white xl:hover:bg-white/20'
               : 'border-border text-ink hover:bg-peacock-tint'
           }`}
         >
